@@ -44,16 +44,37 @@ def annotate_vcf(vcf_file):
     except Exception as e:
         raise gr.Error(f"Error during annotation: {str(e)}")
 
+# Create donation button HTML
+#donation_html = """
+#<div style="text-align: center; margin-top: 20px; padding: 10px; border-top: 1px solid #ddd;">
+#    <p style="font-weight: bold;">If you find this tool useful, consider supporting its development:</p>
+#    <a href="https://ko-fi.com/YOUR_USERNAME" target="_blank">
+#        <img src="https://cdn.ko-fi.com/cdn/kofi2.png?v=3" height="18" alt="Buy Me a Coffee on ko-fi.com" />
+#    </a>
+#</div>
+#"""
+
 # Create the Gradio interface
-iface = gr.Interface(
-    fn=annotate_vcf,
-    inputs=gr.File(label="Upload VCF File", file_types=[".vcf", ".gz"]),
-    outputs=gr.File(label="Download Annotated VCF"),
-    title="VCF File Annotation Tool",
-    description="Upload your VCF file to get a ClinVar annotated version.",
-    examples=None,
-    cache_examples=False
-)
+with gr.Blocks(title="VCF File Annotation Tool") as iface:
+    gr.Markdown("# VCF File Annotation Tool")
+    gr.Markdown("Upload your VCF file to get a ClinVar annotated version.")
+    
+    with gr.Row():
+        with gr.Column():
+            vcf_input = gr.File(label="Upload VCF File", file_types=[".vcf", ".gz"])
+            submit_btn = gr.Button("Annotate VCF")
+        
+        with gr.Column():
+            output_file = gr.File(label="Download Annotated VCF")
+    
+    submit_btn.click(
+        fn=annotate_vcf,
+        inputs=vcf_input,
+        outputs=output_file
+    )
+    
+    # Add donation button
+    #gr.HTML(donation_html)
 
 # Launch the application
 if __name__ == "__main__":
