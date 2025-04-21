@@ -1,0 +1,5 @@
+.venv/
+.gradio/
+__pycahce__/
+./*.vcf
+./*vcf.g*
