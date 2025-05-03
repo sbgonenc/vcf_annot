@@ -5,6 +5,7 @@ reference=""
 gff_annotation=""
 known_variants_vcf=""
 n_cores=1
+tmp_path="/tmp/annotate_vcf/"
 
 # Help function
 usage() {
@@ -16,12 +17,13 @@ usage() {
     echo "  -k    Known variants VCF file (required)"
     echo "  -o    Output VCF file (required)"
     echo "  -c    Number of CPU cores to use (default: 1)"
+    echo "  -t    temp folder path default ${tmp_path}"
     echo "  -h    Display this help message"
     exit 1
 }
 
 # Parse command line arguments
-while getopts "i:r:g:k:o:c:h" opt; do
+while getopts "i:r:g:k:o:c:t:h" opt; do
     case $opt in
         i) in_vcf="$OPTARG";;
         r) reference="$OPTARG";;
@@ -29,6 +31,7 @@ while getopts "i:r:g:k:o:c:h" opt; do
         k) known_variants_vcf="$OPTARG";;
         o) out_vcf="$OPTARG";;
         c) n_cores="$OPTARG";;
+        t) tmp_path="$OPTARG";;
         h) usage;;
         \?) usage;;
     esac
@@ -48,8 +51,7 @@ for file in "$in_vcf" "$reference" "$gff_annotation" "$known_variants_vcf"; do
     fi
 done
 
-tmp_path="/tmp/annotate_vcf/"
-mkdir -p /tmp/annotate_vcf/
+mkdir -p ${tmp_path}
 
 ### Check VCF
 if [[ $in_vcf == *.gz ]]; then
@@ -99,4 +101,4 @@ bcftools annotate --annotations $known_variants_vcf \
 
 
 # Clean up temporary files
-rm -f ${tmp_path}*
+rm -fr ${tmp_path}
