@@ -2,3 +2,4 @@
 .gradio/
 __pycahce__/
 ./thrash/
+./data/
